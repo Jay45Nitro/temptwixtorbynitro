@@ -172,60 +172,10 @@
       <a href="https://drive.google.com/drive/folders/1lBOkSRuBBMBnqFSuLd_880Jk1__ZKYo7?usp=drive_link" class="download-btn">PART 1(4K NO CC)</a>
       <a href="https://drive.google.com/drive/folders/12UHNWyPdJRA7Oar15xvzgMWwSCpZPP0w?usp=drive_link" class="download-btn">PART 2(4K CC)</a>
       </div>
-</footer>
-  <script src="site-search.js"></script>
-  <script>
-    (function() {
-      const bellBtn = document.getElementById('ntBellBtn');
-      const bellPop = document.getElementById('ntBellPop');
-      const bellClose = document.getElementById('ntBellClose');
-      const menuBtn = document.getElementById('ntMenuBtn');
-      const drawer = document.getElementById('ntDrawer');
-      const backdrop = document.getElementById('ntDrawerBackdrop');
-      const drawerClose = document.getElementById('ntDrawerClose');
-
-      if (bellBtn && bellPop) {
-        bellBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          bellPop.classList.toggle('open');
-        });
-        if (bellClose) bellClose.addEventListener('click', () => bellPop.classList.remove('open'));
-        document.addEventListener('click', (e) => {
-          if (!bellPop.contains(e.target) && e.target !== bellBtn) bellPop.classList.remove('open');
-        });
-      }
-      function toggleDrawer(open) {
-        if (!drawer || !backdrop) return;
-        drawer.classList.toggle('open', open);
-        backdrop.classList.toggle('open', open);
-      }
-      if (menuBtn) menuBtn.addEventListener('click', () => toggleDrawer(true));
-      if (drawerClose) drawerClose.addEventListener('click', () => toggleDrawer(false));
-      if (backdrop) backdrop.addEventListener('click', () => toggleDrawer(false));
-    })();
-  </script>
-  <script>
-    (() => {
-      const theme = document.querySelector('#nitro-theme');
-      const root = document.documentElement;
-      const setTheme = enabled => {
-        root.dataset.nitroTheme = enabled ? 'ember' : '';
-        theme.setAttribute('aria-pressed', String(enabled));
-      };
-      try { setTheme(localStorage.getItem('nitro-theme') === 'ember'); } catch {}
-      theme.addEventListener('click', () => {
-        setTheme(root.dataset.nitroTheme !== 'ember');
-        try { localStorage.setItem('nitro-theme', root.dataset.nitroTheme); } catch {}
-      });
-      const covers = document.querySelector('.marquee-wrap');
-      covers.addEventListener('pointermove', event => {
-        if (event.pointerType !== 'mouse') return;
-        const box = covers.getBoundingClientRect();
-        const position = (event.clientX - box.left) / box.width - .5;
-        covers.style.setProperty('--cover-pan', `${position * -100}px`);
-      });
-      covers.addEventListener('pointerleave', () => covers.style.removeProperty('--cover-pan'));
-    })();
-  </script>
+    </section>
+  
+<footer>&copy; 2026 Twixtors by Nitro. All rights reserved.</footer>
+<script defer src="site-search.js"></script>
 </body>
+
 </html>
