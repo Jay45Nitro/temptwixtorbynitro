@@ -6,6 +6,12 @@
   <title>Sung Jinwoo · Solo Leveling Twixtor | NitroTwixtor</title>
   <link rel="canonical" href="https://nitrotwixtor.com/anime-action-solo-leveling.html">
   <link rel="stylesheet" href="style.css">
+<style>
+.jinwoo-preview { position:relative; display:block; width:100%; padding:0; border:0; border-radius:8px; background:#111; cursor:pointer; }
+.jinwoo-preview span { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:64px; height:44px; color:white; background:#c90022; border-radius:12px; font-size:22px; }
+.jinwoo-preview:hover span { background:#eb002a; }
+.jinwoo-player { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px; }
+</style>
 </head>
 <body>
   <header><h1>Solo Leveling</h1></header>
@@ -21,9 +27,7 @@
   <div class="search-container"><input id="searchInput" type="search" placeholder="Search Twixtors" aria-label="Search entire website"></div>
   <main class="grid">
     <article class="card" id="clip-E2Bcq5I4Nhg">
-      <div class="video-wrapper">
-        <iframe src="https://www.youtube-nocookie.com/embed/E2Bcq5I4Nhg" title="Sung Jinwoo · Solo Leveling Twixtor" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-      </div>
+      <button type="button" class="jinwoo-preview" data-video="E2Bcq5I4Nhg" aria-label="Play Sung Jinwoo Solo Leveling Twixtor"><img src="sung-jinwoo-twixtor.jpg" alt="" width="800" height="450" style="display:block;width:100%;height:auto;border-radius:8px"><span aria-hidden="true">▶</span></button>
       <h2>Sung Jinwoo · Solo Leveling Twixtor</h2>
       <a class="btn-secondary" href="https://youtu.be/E2Bcq5I4Nhg">Watch on YouTube</a>
       <a class="download-btn" href="https://drive.google.com/drive/folders/14V6-DrMyM1gSM18kudTDIaWKXOBJStfO?usp=sharing" target="_blank" rel="noopener">Download · Google Drive</a>
@@ -31,5 +35,20 @@
   </main>
   <footer>© Twixtors by Nitro</footer>
   <script defer src="site-search.js"></script>
+<script>
+  document.querySelectorAll('.jinwoo-preview').forEach(button => {
+    button.addEventListener('click', () => {
+      const player = document.createElement('iframe');
+      player.className = 'jinwoo-player';
+      player.title = button.getAttribute('aria-label');
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = 'https://www.youtube-nocookie.com/embed/' + button.dataset.video + '?autoplay=1';
+      button.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>
 </body>
 </html>
