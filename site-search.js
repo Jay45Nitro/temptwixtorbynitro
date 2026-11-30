@@ -87,9 +87,25 @@
     return s;
   }
 
+  function initDetailVignette() {
+    const page = location.pathname.split('/').pop().toLowerCase();
+    if (!page.endsWith('.html') || ['index.html', 'explore.html', 'edits.html', 'anime-edits.html'].includes(page)) return;
+    if (document.querySelector('[data-collection-shelf], [data-clip-shelf], .category-grid a.category-card')) return;
+
+    const hasVideo = document.querySelector('iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"], a[href*="youtube.com/watch?v="], a[href*="youtu.be/"]');
+    const hasDownload = [...document.querySelectorAll('a.download-btn[href]')].some(link =>
+      link.protocol === 'https:' && link.hostname !== location.hostname &&
+      !/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com)$/i.test(link.hostname));
+    if (!hasVideo || !hasDownload || Math.random() >= 0.02 ||
+        document.querySelector('script[data-zone="12372645"]')) return;
+
+    loadScript('https://n6wxm.com/vignette.min.js', { 'data-zone': '12372645' }, document.body);
+  }
+
   function initNitroAds() {
     if (window.__nitroAdsLoaded) return;
     window.__nitroAdsLoaded = true;
+    initDetailVignette();
 
     var path = (window.location.pathname || '').toLowerCase();
     var isHomeOrExplore = path === '/' || path.endsWith('/index.html') || path.endsWith('/explore.html');
