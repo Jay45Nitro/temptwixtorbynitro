@@ -102,13 +102,43 @@
     loadScript('https://n6wxm.com/vignette.min.js', { 'data-zone': '12372645' }, document.body);
   }
 
+  function addSizedBanner(page) {
+    const mobile = { key: 'bf9ac0274724daaa099d502d7f7656f4', width: 320, height: 50 };
+    const medium = { key: '08f6ecf2b8f3d47f4d81c03747c31024', width: 300, height: 250 };
+    const placements = {
+      'index.html': [mobile],
+      'movies.html': [{ key: 'd76f97423e6ab4e008009e40050fa016', width: 728, height: 90 }, mobile],
+      'series.html': [{ key: '6e35b9f7b483b8905f20d65d8d93ff8c', width: 468, height: 60 }, mobile],
+      'action.html': [{ key: 'a13f742b56422f4d17c1a77fda36e6e1', width: 160, height: 600 }, mobile],
+      'anime.html': [{ key: '18c65a4707e8f97e7abc9428c2366cad', width: 160, height: 300 }, mobile]
+    };
+    if (page === 'explore.html' || document.getElementById('nt-sized-banner')) return;
+    const available = Math.min(document.documentElement.clientWidth, document.body.clientWidth) - 16;
+    const choices = placements[page] || [medium];
+    const slot = choices.find(item =>
+      item.width <= available && (item.height < 300 || available >= 992));
+    if (!slot) return;
+
+    const frame = document.createElement('iframe');
+    frame.id = 'nt-sized-banner';
+    frame.title = 'Advertisement';
+    frame.width = slot.width;
+    frame.height = slot.height;
+    frame.loading = 'lazy';
+    frame.style.cssText = 'display:block;max-width:100%;margin:1.25rem auto;border:0;';
+    frame.srcdoc = '<!doctype html><meta charset="utf-8"><style>body{margin:0}</style>' +
+      '<script>var atOptions=' + JSON.stringify({ ...slot, format: 'iframe', params: {} }) + ';</script>' +
+      '<script data-cfasync="false" src="https://bancadeltempoidea.org/22/' + slot.key + '"></script>';
+    const footer = document.querySelector('body > footer');
+    document.body.insertBefore(frame, footer);
+  }
+
   function initNitroAds() {
     if (window.__nitroAdsLoaded) return;
     window.__nitroAdsLoaded = true;
     initDetailVignette();
 
     var path = (window.location.pathname || '').toLowerCase();
-    var isHomeOrExplore = path === '/' || path.endsWith('/index.html') || path.endsWith('/explore.html');
 
     // 1. Social Bar on all pages
     loadScript('https://bancadeltempoidea.org/14/bd2df300207f8d16242dcb4b1abb4a1f', { 'data-cfasync': 'false' }, document.body);
@@ -130,23 +160,7 @@
       }, nativeWrap);
     }
 
-    // 3. 300x250 Banner on category & clip pages (after search bar, before grid)
-    if (!isHomeOrExplore) {
-      var anchor = document.querySelector('.search-container') || document.querySelector('main') || document.querySelector('.grid');
-      if (anchor) {
-        var box = document.createElement('div');
-        box.style.cssText = 'text-align:center;margin:1.1rem auto 0.5rem;min-height:250px;';
-        anchor.insertAdjacentElement('afterend', box);
-        window.atOptions = {
-          'key': '08f6ecf2b8f3d47f4d81c03747c31024',
-          'format': 'iframe',
-          'height': 250,
-          'width': 300,
-          'params': {}
-        };
-        loadScript('https://bancadeltempoidea.org/22/08f6ecf2b8f3d47f4d81c03747c31024', { 'data-cfasync': 'false' }, box);
-      }
-    }
+    addSizedBanner(path.split('/').pop() || 'index.html');
   }
 
   if (document.readyState === 'loading') {
