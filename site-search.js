@@ -238,3 +238,69 @@
   api.async = true;
   document.head.append(api);
 })();
+
+// Turn thumbnail-only video cards into inline players using their existing YouTube URLs.
+(() => {
+  const videoId = link => {
+    const url = new URL(link, location.href);
+    const host = url.hostname.toLowerCase();
+    const id = host === 'youtu.be' ? url.pathname.split('/')[1] :
+      /(^|\.)youtube\.com$/.test(host) ? url.searchParams.get('v') ||
+        url.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{11})(?:\/|$)/)?.[1] : '';
+    return /^[\w-]{11}$/.test(id || '') ? id : '';
+  };
+
+  function enhanceVideoCards() {
+    for (const card of document.querySelectorAll('.card')) {
+      if (card.closest('#globalSearchSection, .nitro-shelf') ||
+          card.querySelector('iframe, video, button[data-video], .nt-inline-preview')) continue;
+      const image = card.querySelector('img');
+      if (!image || image.closest('button')) continue;
+      const imageLink = image.closest('a');
+      const directId = imageLink && videoId(imageLink.href);
+      if (imageLink && !directId) continue;
+      const videoLinks = [...card.querySelectorAll('a[href]')].map(link => [link, videoId(link.href)]).filter(([, id]) => id);
+      const uniqueIds = [...new Set(videoLinks.map(([, id]) => id))];
+      const id = directId || (uniqueIds.length === 1 ? uniqueIds[0] : '');
+      if (!id) continue;
+
+      const label = card.querySelector('h2, h3, h4')?.textContent.trim() || 'video';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'nt-inline-preview';
+      button.setAttribute('aria-label', 'Play ' + label);
+      const icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '▶';
+      const existingWatchLink = videoLinks.some(([link, linkedId]) => link !== imageLink && linkedId === id);
+      const preview = imageLink || image;
+      preview.replaceWith(button);
+      image.alt = '';
+      button.append(image, icon);
+      if (!existingWatchLink) {
+        const watch = document.createElement('a');
+        watch.className = 'btn-secondary';
+        watch.href = 'https://www.youtube.com/watch?v=' + id;
+        watch.textContent = 'Watch on YouTube';
+        button.after(watch);
+      }
+      button.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.className = 'nt-inline-player';
+        frame.title = label;
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+        button.replaceWith(frame);
+        frame.focus();
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhanceVideoCards, { once: true });
+  } else {
+    enhanceVideoCards();
+  }
+})();
