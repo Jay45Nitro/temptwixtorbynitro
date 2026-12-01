@@ -140,26 +140,6 @@
 
     var path = (window.location.pathname || '').toLowerCase();
 
-    // 1. Social Bar on all pages
-    loadScript('https://bancadeltempoidea.org/14/bd2df300207f8d16242dcb4b1abb4a1f', { 'data-cfasync': 'false' }, document.body);
-
-    // 2. Native Banner above footer on all pages
-    var footer = document.querySelector('footer');
-    if (footer && !document.getElementById('container-ef8a9854af9528ca0f2d3649ea10cbee')) {
-      var nativeWrap = document.createElement('div');
-      nativeWrap.className = 'nt-ad-slot';
-      nativeWrap.style.cssText = 'max-width:1160px;margin:2rem auto 1rem;padding:0 5vw;text-align:center;';
-      var nativeDiv = document.createElement('div');
-      nativeDiv.id = 'container-ef8a9854af9528ca0f2d3649ea10cbee';
-      nativeWrap.appendChild(nativeDiv);
-      footer.parentNode.insertBefore(nativeWrap, footer);
-      loadScript('https://bancadeltempoidea.org/21/ef8a9854af9528ca0f2d3649ea10cbee', {
-        'async': '',
-        'fetchpriority': 'high',
-        'data-cfasync': 'false'
-      }, nativeWrap);
-    }
-
     addSizedBanner(path.split('/').pop() || 'index.html');
   }
 
