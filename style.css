@@ -286,3 +286,178 @@ a:focus-visible, input:focus-visible { outline: 2px solid var(--orange); outline
 .nt-inline-preview:focus-visible { outline:3px solid #fff; outline-offset:3px; }
 .nt-inline-player { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:8px; }
 .nt-preview-label { margin:.5rem 0; font-size:.875rem; }
+
+/* Full-width video galleries for individual Twixtor pages. */
+body.nt-detail-page {
+  background: radial-gradient(ellipse at 50% 0%, #321720 0, #21141c 52%, var(--bg) 100%);
+}
+.nt-detail-page > nav {
+  gap: .2rem clamp(.85rem, 2.4vw, 1.6rem);
+}
+.nt-detail-page > nav > a {
+  margin: 0;
+  white-space: nowrap;
+}
+.nt-detail-page .nt-video-grid {
+  grid-template-columns: repeat(var(--nt-grid-columns, 1), minmax(0, 1fr));
+  gap: clamp(.9rem, 2vw, 1.8rem);
+  align-items: stretch;
+  width: 100%;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding: 1rem 6vw 1.65rem;
+}
+.nt-detail-page .nt-video-grid > :not(.nt-video-card) {
+  grid-column: 1 / -1;
+}
+.nt-detail-page .nt-video-grid > .nt-video-grid {
+  padding: 0;
+}
+.nt-detail-page .nt-video-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(.75rem, 1.12vw, 1rem);
+  background: #14141c;
+  border-radius: 13px;
+  text-align: left;
+  scroll-margin-top: 5rem;
+}
+.nt-detail-page .nt-video-card:hover {
+  transform: none;
+  background: #181823;
+}
+.nt-detail-page .nt-video-card :is(h2, h3, h4) {
+  margin: .8rem 0 .7rem;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.38vw, 1.12rem);
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.nt-detail-page .nt-video-card .video-wrapper {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 8px;
+}
+.nt-detail-page .nt-video-card :is(iframe, video, .video-fallback) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  background: #0b0b11;
+}
+.nt-detail-page .nt-video-card .video-fallback {
+  display: grid;
+  min-height: 0;
+}
+.nt-detail-page .nt-video-card :is(.nt-inline-preview, .movie-poster, button[data-video]) img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.nt-detail-page .nt-inline-preview span {
+  background: #ff0033;
+  width: clamp(3.35rem, 5vw, 4.3rem);
+  height: clamp(2.35rem, 3.4vw, 2.9rem);
+  border-radius: 11px;
+}
+.nt-detail-page .nt-card-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .42rem;
+  padding-top: .1rem;
+  margin-top: auto;
+}
+.nt-detail-page .nt-video-card :is(.download-btn, .nt-watch-link) {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: .63rem .85rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #ff5737, #ff795c);
+  color: #141016;
+  font-size: .89rem;
+  font-weight: 750;
+  line-height: 1.32;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.nt-detail-page .nt-card-actions .nt-watch-link:not(:only-child) {
+  background: #22222c;
+  border-color: var(--border);
+  color: var(--ink);
+}
+.nt-detail-page .nt-card-actions a:hover {
+  filter: brightness(1.13);
+}
+.nt-detail-page .nt-download-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem 1rem;
+  max-width: 112rem;
+  margin-inline: auto;
+  padding: .75rem 6vw 0;
+}
+.nt-download-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  padding: .25rem;
+  background: #15151e;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.nt-download-options button {
+  min-height: 2.35rem;
+  padding: .4rem .7rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.nt-download-options button[aria-pressed="true"] {
+  background: #ff7354;
+  color: #141016;
+}
+.nt-download-options button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+.nt-download-count {
+  color: #b9b5c0;
+  font-size: .86rem;
+}
+.nt-detail-page :is(.nt-video-grid, .nt-video-card)[hidden] {
+  display: none;
+}
+@media (min-width: 560px) {
+  .nt-detail-page { --nt-grid-columns: 2; }
+}
+@media (min-width: 860px) {
+  .nt-detail-page { --nt-grid-columns: 3; }
+}
+@media (min-width: 1120px) {
+  .nt-detail-page { --nt-grid-columns: 4; }
+}
+@media (max-width: 559px) {
+  .nt-detail-page :is(.nt-video-grid, .nt-download-filter) {
+    padding-inline: 5vw;
+  }
+  .nt-detail-page > nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+}

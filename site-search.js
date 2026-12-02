@@ -304,3 +304,155 @@
     enhanceVideoCards();
   }
 })();
+
+// Keep video pages in a full-width grid, including legacy pages split into single-card sections.
+(() => {
+  const root = new URL('.', document.currentScript.src);
+  const page = decodeURIComponent(location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const directories = new Set(['index.html', 'explore.html', 'action.html', 'action - copy.html', 'movies.html', 'anime.html', 'series.html', 'sports.html', 'cars.html']);
+  if (directories.has(page)) return;
+
+  const genericSections = /^(?:more (?:clips|twixtors|videos)|twixtor videos)$/i;
+  const playback = 'iframe[src*="youtube"], video, button[data-video], .nt-inline-preview, .movie-poster';
+  const youtubeHost = /(^|\.)(?:youtube(?:-nocookie)?\.com|youtu\.be)$/i;
+  const isDownload = link => {
+    if (!link.matches('a.download-btn[href]') || !/^https?:$/.test(link.protocol) ||
+        link.origin === root.origin || youtubeHost.test(link.hostname)) return false;
+    if (/^(?:www\.)?t\.me$/i.test(link.hostname)) return /^\/(?:s\/|c\/)?[^/]+\/\d+\/?$/.test(link.pathname);
+    return true;
+  };
+
+  function isVideoCard(card) {
+    return card.matches('.card') && !card.closest('#globalSearchSection, .nitro-shelf, .category-grid') &&
+      !card.matches('.category-card') && card.querySelector('h2, h3, h4') &&
+      (card.querySelector(playback) || [...card.querySelectorAll('a[href]')].some(link =>
+        isDownload(link) || youtubeHost.test(link.hostname) && /(?:watch|shorts|youtu\.be)/i.test(link.href)));
+  }
+
+  function moveCards(from, to, before = null) {
+    for (const card of [...from.children]) to.insertBefore(card, before);
+    from.remove();
+  }
+
+  function canMerge(grid) {
+    const label = grid.getAttribute('aria-label');
+    return grid.matches('section.grid, div.grid') && !grid.id &&
+      (!label || genericSections.test(label.trim())) && grid.children.length > 0 &&
+      [...grid.children].every(card => card.classList.contains('nt-video-card'));
+  }
+
+  function arrangeGrids() {
+    const grids = [...document.querySelectorAll('.grid')].reverse();
+    for (const grid of grids) {
+      if (grid.closest('#globalSearchSection, .nitro-shelf, .category-grid')) continue;
+      for (const child of [...grid.children]) {
+        if (canMerge(child)) moveCards(child, grid, child);
+      }
+      if (![...grid.children].some(card => card.classList.contains('nt-video-card'))) continue;
+      grid.classList.add('nt-video-grid');
+      if (grid.matches('section, div') && !grid.hasAttribute('aria-label')) grid.setAttribute('aria-label', 'Twixtor videos');
+      let next = grid.nextElementSibling;
+      while (next && canMerge(next)) {
+        moveCards(next, grid);
+        next = grid.nextElementSibling;
+      }
+    }
+  }
+
+  function completeNavigation() {
+    const nav = document.querySelector('body > nav');
+    if (!nav) return;
+    const categories = [
+      ['index.html', 'Home'], ['movies.html', 'Movies'], ['anime.html', 'Anime'],
+      ['series.html', 'Series'], ['sports.html', 'Sports'], ['cars.html', 'Cars']
+    ];
+    const existing = [...nav.querySelectorAll(':scope > a[href]')];
+    const matchingLink = path => existing.find(link => link.pathname === new URL(path, root).pathname);
+    if (categories.every(([path]) => matchingLink(path))) return;
+    const fragment = document.createDocumentFragment();
+    for (const [path, label] of categories) {
+      let link = matchingLink(path);
+      if (!link) {
+        link = document.createElement('a');
+        link.href = new URL(path, root).href;
+        link.textContent = label;
+      }
+      fragment.append(link);
+    }
+    nav.prepend(fragment);
+  }
+
+  function arrangeActions(card) {
+    const actions = [...card.children].filter(element =>
+      element.matches('a.download-btn[href], a.btn-secondary[href]') ||
+      element.matches('a[href]') && youtubeHost.test(element.hostname) && /^\s*(?:watch|open)\b/i.test(element.textContent));
+    if (!actions.length) return;
+    const list = document.createElement('div');
+    list.className = 'nt-card-actions';
+    for (const link of actions) {
+      if (youtubeHost.test(link.hostname)) link.classList.add('nt-watch-link');
+      list.append(link);
+    }
+    card.append(list);
+  }
+
+  function addDownloadFilter(cards) {
+    const grids = [...new Set(cards.map(card => card.parentElement))];
+    const group = document.createElement('div');
+    group.className = 'nt-download-filter';
+    group.innerHTML = '<div class="nt-download-options" role="group" aria-label="Filter videos by download availability"><button type="button" aria-pressed="true">All videos</button><button type="button" aria-pressed="false">Available with Download</button></div><span class="nt-download-count" role="status"></span>';
+    const [all, downloads] = group.querySelectorAll('button');
+    const status = group.lastElementChild;
+    const available = cards.filter(card => [...card.querySelectorAll('a.download-btn[href]')].some(isDownload));
+    const availableCards = new Set(available);
+    const firstGrid = grids[0];
+    const previous = firstGrid.previousElementSibling;
+    (previous?.matches('.section-head, h2, h3') ? previous : firstGrid).before(group);
+
+    function showDownloads(onlyDownloads) {
+      all.setAttribute('aria-pressed', String(!onlyDownloads));
+      downloads.setAttribute('aria-pressed', String(onlyDownloads));
+      for (const card of cards) card.hidden = onlyDownloads && !availableCards.has(card);
+      for (const grid of grids) {
+        const empty = onlyDownloads && ![...grid.children].some(child => availableCards.has(child) || child.matches('.nt-video-grid'));
+        grid.hidden = empty;
+        const heading = grid.previousElementSibling;
+        if (heading?.matches('.section-head, h2, h3')) heading.hidden = empty;
+      }
+      status.textContent = onlyDownloads
+        ? available.length ? available.length + ' with downloads' : 'No downloads available on this page'
+        : cards.length + (cards.length === 1 ? ' video' : ' videos');
+    }
+
+    all.addEventListener('click', () => showDownloads(false));
+    downloads.addEventListener('click', () => showDownloads(true));
+    window.addEventListener('hashchange', () => {
+      if (!location.hash) return;
+      const card = document.getElementById(location.hash.slice(1));
+      if (card?.hidden && cards.includes(card)) {
+        showDownloads(false);
+        card.scrollIntoView();
+      }
+    });
+    showDownloads(false);
+  }
+
+  function initDetailCatalog() {
+    const cards = [...document.querySelectorAll('.grid > .card')].filter(isVideoCard);
+    if (!cards.length) return;
+    document.body.classList.add('nt-detail-page');
+    for (const card of cards) {
+      card.classList.add('nt-video-card');
+      arrangeActions(card);
+    }
+    arrangeGrids();
+    completeNavigation();
+    addDownloadFilter(cards);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDetailCatalog, { once: true });
+  } else {
+    initDetailCatalog();
+  }
+})();
