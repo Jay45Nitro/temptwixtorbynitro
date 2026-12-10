@@ -1,0 +1,354 @@
+[
+  {
+    "name": "Naruto Shippuden",
+    "category": "Anime · Action",
+    "pages": ["anime-action-naruto.html","anime-romantic-naruto.html","anime-action-mix.html"],
+    "characters": [
+      {"name":"Naruto Uzumaki","path":"naruto-uzumaki.html","aliases":["naruto(?= (?:vs|uzumaki|&|and|kid|raw|twixtors?)\\b|[,;]|$)","naruhina"]},
+      {"name":"Sasuke Uchiha","path":"sasuke-uchiha.html","aliases":["sasuke"]},
+      {"name":"Akatsuki","path":"akatsuki.html","aliases":["akatsuki"]},
+      {"name":"Kakashi Hatake","path":"kakashi-hatake.html","aliases":["kakashi"]},
+      {"name":"Sakura Haruno","path":"anime-girls-sakura.html","aliases":["sakura"]},
+      {"name":"Hinata Hyuga","path":"anime-girls-hinata.html","aliases":["hinata","naruhina","byakugan princess"]},
+      {"name":"Itachi Uchiha","path":"itachi-uchiha.html","aliases":["itachi"]},
+      {"name":"Shikamaru Nara","path":"shikamaru-nara.html","aliases":["shikamaru"]},
+      {"name":"Temari","path":"anime-girls-temari.html","aliases":["temari"]},
+      {"name":"Pain / Nagato","path":"pain-nagato.html","aliases":["nagato","vs[.]? pain"]},
+      {"name":"Madara Uchiha","path":"madara-uchiha.html","aliases":["madara"]},
+      {"name":"Obito Uchiha","path":"obito-uchiha.html","aliases":["obito"]},
+      {"name":"Shisui Uchiha","path":"shisui-uchiha.html","aliases":["shisui"]},
+      {"name":"Jiraiya","path":"jiraiya.html","aliases":["jiraiya"]},
+      {"name":"Minato Namikaze","path":"minato-namikaze.html","aliases":["minato"]},
+      {"name":"Danzō Shimura","path":"danzo-shimura.html","aliases":["danz[oō]"]},
+      {"name":"Kabuto Yakushi","path":"kabuto-yakushi.html","aliases":["kabuto"]}
+    ]
+  },
+  {
+    "name": "Jujutsu Kaisen",
+    "category": "Anime · Action",
+    "pages": ["anime-action-jjk.html","anime-action-mix.html"],
+    "characters": [
+      {"name":"Gojo Satoru","path":"gojo-satoru.html","aliases":["gojo"]},
+      {"name":"Suguru Geto","path":"suguru-geto.html","aliases":["geto"]},
+      {"name":"Toji Fushiguro","path":"toji-fushiguro.html","aliases":["toji"]},
+      {"name":"Megumi Fushiguro","path":"megumi-fushiguro.html","aliases":["megumi"]},
+      {"name":"Kento Nanami","path":"kento-nanami.html","aliases":["nanami"]},
+      {"name":"Ryomen Sukuna","path":"ryomen-sukuna.html","aliases":["sukuna"]},
+      {"name":"Yuji Itadori","path":"yuji-itadori.html","aliases":["yuji","itadori"]},
+      {"name":"Yuta Okkotsu","path":"yuta-okkotsu.html","aliases":["yuta","okkotsu"]},
+      {"name":"Mei Mei","path":"anime-girls-mei-mei.html","aliases":["mei mei"]},
+      {"name":"Nobara Kugisaki","path":"anime-girls-nobara.html","aliases":["nobara"]}
+    ]
+  },
+  {
+    "name": "One Piece",
+    "category": "Anime · Action",
+    "pages": ["anime-action-one-piece.html"],
+    "characters": [
+      {"name":"Monkey D. Luffy","path":"monkey-d-luffy.html","aliases":["luffy"]},
+      {"name":"Roronoa Zoro","path":"roronoa-zoro.html","aliases":["zoro"]},
+      {"name":"Sanji","path":"sanji.html","aliases":["sanji"]},
+      {"name":"Nami","path":"anime-girls-nami.html","aliases":["nami"]},
+      {"name":"Nico Robin","path":"anime-girls-nico-robin.html","aliases":["nico robin","devil child"]},
+      {"name":"Boa Hancock","path":"anime-girls-boa-hancock.html","aliases":["boa hancock"]}
+    ]
+  },
+  {
+    "name": "Attack on Titan",
+    "category": "Anime · Action",
+    "pages": ["anime-action-aot.html","anime-action-mix.html"],
+    "characters": [
+      {"name":"Eren Yeager","path":"eren-yeager.html","aliases":["eren"]},
+      {"name":"Mikasa Ackerman","path":"anime-girls-mikasa.html","aliases":["mikasa"]},
+      {"name":"Levi Ackerman","path":"levi-ackerman.html","aliases":["levi"]},
+      {"name":"Annie Leonhart","path":"anime-girls-annie.html","aliases":["annie leonhart"]},
+      {"name":"Hange Zoë","path":"anime-girls-hange-zoe.html","aliases":["hange zo[eë]"]}
+    ]
+  },
+  {
+    "name": "Demon Slayer",
+    "category": "Anime · Action",
+    "pages": ["anime-action-demon-slayer.html","anime-romantic-demonslayer.html"],
+    "characters": [
+      {"name":"Akaza","path":"akaza.html","aliases":["akaza"]},
+      {"name":"Koyuki","path":"anime-girls-koyuki.html","aliases":["koyuki"]},
+      {"name":"Zenitsu Agatsuma","path":"zenitsu-agatsuma.html","aliases":["zenitsu"]},
+      {"name":"Kaigaku","path":"kaigaku.html","aliases":["kaigaku"]},
+      {"name":"Muzan Kibutsuji","path":"muzan-kibutsuji.html","aliases":["muzan"]},
+      {"name":"Gyomei Himejima","path":"gyomei-himejima.html","aliases":["gyomei"]},
+      {"name":"Tengen Uzui","path":"tengen-uzui.html","aliases":["tengen"]},
+      {"name":"Gyutaro","path":"gyutaro.html","aliases":["gyutaro"]},
+      {"name":"Giyu Tomioka","path":"giyu-tomioka.html","aliases":["giyu"]},
+      {"name":"Shinobu Kocho","path":"anime-girls-shinobu.html","aliases":["shinobu"]},
+      {"name":"Mitsuri Kanroji","path":"anime-girls-mitsuri.html","aliases":["mitsuri"]}
+    ]
+  },
+  {
+    "name": "Bleach",
+    "category": "Anime · Action",
+    "pages": ["anime-action-bleach.html"],
+    "characters": [
+      {"name":"Ichigo Kurosaki","path":"ichigo-kurosaki.html","aliases":["ichigo"]},
+      {"name":"Sōsuke Aizen","path":"sosuke-aizen.html","aliases":["aizen"]},
+      {"name":"Orihime Inoue","path":"anime-girls-orihime.html","aliases":["orihime"]},
+      {"name":"Rukia Kuchiki","path":"rukia-kuchiki.html","aliases":["rukia"]},
+      {"name":"Yhwach","path":"yhwach.html","aliases":["yhwach"]}
+    ]
+  },
+  {
+    "name": "Dragon Ball",
+    "category": "Anime · Action",
+    "pages": ["anime-action-dragonball.html"],
+    "characters": [
+      {"name":"Goku","path":"goku.html","aliases":["goku"]},
+      {"name":"Vegeta","path":"vegeta.html","aliases":["vegeta"]},
+      {"name":"Gogeta","path":"gogeta.html","aliases":["gogeta"]}
+    ]
+  },
+  {
+    "name": "Blue Lock",
+    "category": "Anime · Action",
+    "pages": ["anime-action-blue-lock.html"],
+    "characters": [
+      {"name":"Rin Itoshi","path":"rin-itoshi.html","aliases":["rin itoshi","itoshi mega"]},
+      {"name":"Sae Itoshi","path":"sae-itoshi.html","aliases":["sae itoshi","itoshi mega"]},
+      {"name":"Shidou Ryusei","path":"shidou-ryusei.html","aliases":["shidou"]},
+      {"name":"Yoichi Isagi","path":"yoichi-isagi.html","aliases":["isagi"]},
+      {"name":"Meguru Bachira","path":"meguru-bachira.html","aliases":["bachira"]}
+    ]
+  },
+  {
+    "name": "Stranger Things",
+    "category": "Series · Action",
+    "pages": ["series-char-strangerthings.html","series-action-strangerthings.html","series-romantic-strangerthings.html"],
+    "characters": [
+      {"name":"Billy Hargrove","path":"series-char-strangerthings-billy-hargrove.html","aliases":["billy hargrove"]},
+      {"name":"Derek Turnbow","path":"series-char-strangerthings-derek-turnbow.html","aliases":["derek turnbow"]},
+      {"name":"Dustin Henderson","path":"series-char-strangerthings-dustin-henderson.html","aliases":["dustin"]},
+      {"name":"Eddie Munson","path":"series-char-strangerthings-eddie-munson.html","aliases":["eddie"]},
+      {"name":"Eleven","path":"series-char-strangerthings-eleven.html","aliases":["eleven"]},
+      {"name":"Holly Wheeler","path":"series-char-strangerthings-holly-wheeler.html","aliases":["holly"]},
+      {"name":"Karen Wheeler","path":"series-char-strangerthings-karen-wheeler.html","aliases":["karen wheeler"]},
+      {"name":"Max Mayfield","path":"series-char-strangerthings-max-mayfield.html","aliases":["max mayfield","max, holly"]},
+      {"name":"Nancy Wheeler","path":"series-char-strangerthings-nancy-wheeler.html","aliases":["nancy wheeler"]},
+      {"name":"Robin Buckley","path":"series-char-strangerthings-robin-buckley.html","aliases":["robin buckley"]},
+      {"name":"Steve Harrington","path":"series-char-strangerthings-steve-harrington.html","aliases":["steve harrington"]},
+      {"name":"Vecna","path":"series-char-strangerthings-vecna.html","aliases":["vecna"]},
+      {"name":"Will Byers","path":"series-char-strangerthings-will-byers.html","aliases":["will byers","will vs[.]? vecna"]}
+    ]
+  },
+  {
+    "name": "Alice in Borderland",
+    "category": "Series · Action",
+    "pages": ["series-action-alice.html","series-char-alice.html","series-romantic-alice.html"],
+    "characters": [
+      {"name":"Ryōhei Arisu","path":"ryohei-arisu.html","aliases":["arisu"]},
+      {"name":"Yuzuha Usagi","path":"yuzuha-usagi.html","aliases":["usagi"]},
+      {"name":"Shuntarō Chishiya","path":"shuntaro-chishiya.html","aliases":["chishiya","chisiya","chis-hiya"]},
+      {"name":"Kuina","path":"kuina.html","aliases":["kuina"]},
+      {"name":"Ann Rizuna","path":"ann-rizuna.html","aliases":["ann rizuna","rizuna ann"]},
+      {"name":"Ryūji Matsuyama","path":"ryuji-matsuyama.html","aliases":["ryuji matsuyama","ryuji matsumura"]},
+      {"name":"Rei Morikage","path":"rei-morikage.html","aliases":["rei morikage"]},
+      {"name":"Kazuya","path":"kazuya.html","aliases":["kazuya"]}
+    ]
+  },
+  {
+    "name": "The Boys",
+    "category": "Series · Action",
+    "pages": ["series-action-theboys.html","series-char-theboys.html"],
+    "characters": [
+      {"name":"Homelander","path":"homelander.html","aliases":["homelander","homlander"]},
+      {"name":"Billy Butcher","path":"billy-butcher.html","aliases":["butcher"]},
+      {"name":"A-Train","path":"a-train.html","aliases":["a[- ]train"]},
+      {"name":"Victoria Neuman","path":"victoria-neuman.html","aliases":["victoria neuman"]},
+      {"name":"Soldier Boy","path":"soldier-boy.html","aliases":["soldier boy"]},
+      {"name":"Firecracker","path":"firecracker.html","aliases":["firecracker"]},
+      {"name":"The Deep","path":"the-deep.html","aliases":["the deep"]}
+    ]
+  },
+  {
+    "name": "Squid Game",
+    "category": "Series · Action",
+    "pages": ["series-action-squidgame.html","series-char-squidgame.html"],
+    "characters": [
+      {"name":"Front Man · Player 001","path":"squid-game-front-man.html","aliases":["front[ -]?man","player 001"]},
+      {"name":"Guard 011","path":"squid-game-guard-011.html","aliases":["gu[ae]{1,2}rd 011","gaurd 011"]},
+      {"name":"Kang Sae-byeok · Player 067","path":"squid-game-player-067.html","aliases":["player 067","sae[- ]byeok"]},
+      {"name":"Ji-yeong · Player 095","path":"squid-game-player-095.html","aliases":["player 095","ji[- ]yeong"]},
+      {"name":"Cho Hyun-ju · Player 120","path":"squid-game-player-120.html","aliases":["player 120","hyun[- ]ju"]},
+      {"name":"Kang Mi-na · Player 196","path":"squid-game-player-196.html","aliases":["player 196","mi[- ]na"]},
+      {"name":"Kim Jun-hee · Player 222","path":"squid-game-player-222.html","aliases":["player 222","jun[- ]hee"]},
+      {"name":"Thanos · Player 230","path":"squid-game-player-230.html","aliases":["player 230","thanos"]},
+      {"name":"Lee Myung-gi · Player 333","path":"squid-game-player-333.html","aliases":["player 333","myung[- ]gi"]},
+      {"name":"Se-mi · Player 380","path":"squid-game-player-380.html","aliases":["player 380","se[- ]mi"]},
+      {"name":"Seong Gi-hun · Player 456","path":"squid-game-player-456.html","aliases":["player 456","gi[- ]hun"]},
+      {"name":"The Salesman","path":"squid-game-salesman.html","aliases":["salesman","recruiter"]}
+    ]
+  },
+  {
+    "name": "Wednesday",
+    "category": "Series · Characters",
+    "pages": ["series-char-wednesday.html"],
+    "characters": [
+      {"name":"Wednesday Addams","path":"wednesday-addams.html","aliases":["wednesday addams"]},
+      {"name":"Enid Sinclair","path":"enid-sinclair.html","aliases":["enid"]},
+      {"name":"Agnes DeMille","path":"agnes-demille.html","aliases":["agnes"]},
+      {"name":"Isaac Night","path":"isaac-night.html","aliases":["isaac night"]},
+      {"name":"Pugsley Addams","path":"pugsley-addams.html","aliases":["pugsley"]},
+      {"name":"Tyler Galpin","path":"tyler-galpin.html","aliases":["tyler galpin"]},
+      {"name":"Morticia Addams","path":"morticia-addams.html","aliases":["morticia"]}
+    ]
+  },
+  {
+    "name": "Game of Thrones",
+    "category": "Series · Characters",
+    "pages": ["series-char-got.html"],
+    "characters": [
+      {"name":"Daenerys Targaryen","path":"daenerys-targaryen.html","aliases":["daenerys"]},
+      {"name":"Jon Snow","path":"jon-snow.html","aliases":["joh?n snow"]}
+    ]
+  },
+  {
+    "name": "You",
+    "category": "Series · Romantic",
+    "pages": ["series-romantic-you.html"],
+    "characters": [
+      {"name":"Joe Goldberg","path":"joe-goldberg.html","aliases":["joe goldberg"]},
+      {"name":"Love Quinn","path":"love-quinn.html","aliases":["love quinn"]},
+      {"name":"Ellie Alves","path":"ellie-alves.html","aliases":["ellie alves"]}
+    ]
+  },
+  {
+    "name": "IT: Welcome to Derry",
+    "category": "Series · Action",
+    "pages": ["series-action-derry.html","series-romantic-derry.html"],
+    "characters": [
+      {"name":"Pennywise","path":"pennywise.html","aliases":["pennywise"]},
+      {"name":"Rich Santos","path":"rich-santos.html","aliases":["rich santos","rich (?:&","and) marge"]},
+      {"name":"Marge Truman","path":"marge-truman.html","aliases":["marge"]}
+    ]
+  },
+  {
+    "name": "Superman (2025)",
+    "category": "Movies · Action",
+    "pages": ["superman.html","supergirl.html"],
+    "characters": [
+      {"name":"Superman / Clark Kent","path":"superman.html","aliases":["clark kent","^superman[^","]*(?:twix","scene)"]},
+      {"name":"Lois Lane","path":"actress-lois-lane.html","aliases":["lois lane"]},
+      {"name":"Lex Luthor","path":"lex-luthor.html","aliases":["lex luthor"]},
+      {"name":"Ultraman","path":"ultraman.html","aliases":["ultraman"]},
+      {"name":"Mr. Terrific","path":"mr-terrific.html","aliases":["mr[.]? ?terrific"]},
+      {"name":"The Engineer / Angela Spica","path":"angela-spica.html","aliases":["angela spica","(?:the )?engineer"]},
+      {"name":"Krypto","path":"krypto.html","aliases":["krypto(?:n the superdog)?"]},
+      {"name":"Metamorpho","path":"metamorpho.html","aliases":["metamorpho"]},
+      {"name":"Supergirl","path":"supergirl.html","aliases":["super ?girl","kara zor"]}
+    ]
+  },
+  {
+    "name": "Spider-Man",
+    "category": "Movies · Action",
+    "pages": ["Spiderman.html","spiderman(2016-2026).html","spiderman(2002-2008).html","tasm.html","romantic-spider-man-far-from-home.html","romantic-the-amazing-spider-man.html"],
+    "characters": [
+      {"name":"Peter Parker","path":"peter-parker.html","aliases":["peter parker","peter(?= ?(?:&","/","and) ?(?:mj","gwen","ned))","peter 3 saves"]},
+      {"name":"MJ / Michelle Jones","path":"michelle-jones.html","aliases":["mj","michelle jones"]},
+      {"name":"Gwen Stacy","path":"gwen-stacy.html","aliases":["gwen"]},
+      {"name":"Aunt May","path":"aunt-may.html","aliases":["aunt may"]},
+      {"name":"Mysterio","path":"mysterio.html","aliases":["mysterio","quentin beck"]},
+      {"name":"Green Goblin","path":"green-goblin.html","aliases":["green goblin","norman osborn"]},
+      {"name":"Miles Morales","path":"miles-morales.html","aliases":["miles morales"]},
+      {"name":"Matt Murdock","path":"series-action-daredevil.html","aliases":["matt murdock","daredevil"]},
+      {"name":"Doctor Strange","path":"doctor-strange.html","aliases":["doctor strange","dr[.]? strange","stephen strange"]},
+      {"name":"Ned Leeds","path":"ned-leeds.html","aliases":["ned(?: leeds)?(?= ?(?:·","opens","$))"]}
+    ]
+  },
+  {
+    "name": "Marvel Avengers",
+    "category": "Movies · Action",
+    "pages": ["Avengers Infinity War/Thanos.html","doomsday.html","action.html","thor.html"],
+    "characters": [
+      {"name":"Thanos","path":"Avengers Infinity War/Thanos.html","aliases":["^thanos(?: ·"," 4k)"]},
+      {"name":"Captain America / Steve Rogers","path":"captainamerica.html","aliases":["captain america","steve rogers"]},
+      {"name":"Black Widow / Natasha Romanoff","path":"blackwidow.html","aliases":["black widow","natasha romanoff"]},
+      {"name":"Thor","path":"thor.html","aliases":["^thor(?: ",":)"]},
+      {"name":"Doctor Doom","path":"doctor-doom.html","aliases":["dr[.]? (?:victor van )?doom","doctor doom"]},
+      {"name":"Hulk","path":"hulk.html","aliases":["hulk"]},
+      {"name":"Wanda Maximoff","path":"wanda.html","aliases":["wanda"]},
+      {"name":"Spider-Man","path":"Spiderman.html","aliases":["iron spider","spider[- ]?man"]}
+    ]
+  },
+  {
+    "name": "Deadpool & Wolverine",
+    "category": "Movies · Action",
+    "pages": ["d&w.html","xmen.html"],
+    "characters": [
+      {"name":"Deadpool","path":"deadpool.html","aliases":["^deadpool","deadpool x"]},
+      {"name":"Wolverine / Logan","path":"wolverine.html","aliases":["wolverine","logan"]},
+      {"name":"Johnny Storm","path":"johnny-storm.html","aliases":["jo[hn]+y str?om","jo[hn]+y storm","human torch"]},
+      {"name":"Magneto","path":"magneto.html","aliases":["magneto","megneto"]}
+    ]
+  },
+  {
+    "name": "Cricket",
+    "category": "Sports · Cricket",
+    "pages": ["sports-cricket.html","cricket.html"],
+    "characters": [
+      {"name":"Virat Kohli","path":"sports-virat-kohli.html","aliases":["virat","kohli"]},
+      {"name":"MS Dhoni","path":"sports-ms-dhoni.html","aliases":["dhoni"]},
+      {"name":"Rohit Sharma","path":"rohit-sharma.html","aliases":["rohit sharma"]},
+      {"name":"Babar Azam","path":"babar-azam.html","aliases":["babar azam"]}
+    ]
+  },
+  {
+    "name": "Justice League",
+    "category": "Movies · Action",
+    "pages": ["justice-league.html","batvssup.html"],
+    "characters": [
+      {"name":"Darkseid","path":"darkseid.html","aliases":["darkseid"]},
+      {"name":"Batman / Bruce Wayne","path":"batman.html","aliases":["batman","bruce wayne"]},
+      {"name":"Superman / Clark Kent","path":"superman.html","aliases":["superman","clark kent"]},
+      {"name":"Wonder Woman","path":"wonder-woman.html","aliases":["wonder woman","diana prince"]},
+      {"name":"The Flash","path":"theflash.html","aliases":["the flash","barry allen"]}
+    ]
+  },
+  {
+    "name": "Mirzapur",
+    "category": "Series · Action",
+    "pages": ["series-action-mirzapur.html"],
+    "characters": [
+      {"name":"Munna Bhaiya","path":"munna-bhaiya.html","aliases":["munna (?:bhaiya|tripathi)"]},
+      {"name":"Madhuri Yadav","path":"madhuri-yadav.html","aliases":["madhuri"]},
+      {"name":"Guddu Pandit","path":"guddu-pandit.html","aliases":["guddu"]},
+      {"name":"Kaleen Bhaiya","path":"kaleen-bhaiya.html","aliases":["kaleen"]}
+    ]
+  },
+  {
+    "name": "Vinnaithaandi Varuvaayaa",
+    "category": "Movies · Romantic",
+    "pages": ["vinnaithaandi-varuvaayaa.html"],
+    "characters": [
+      {"name":"Karthik","path":"vtv-karthik.html","aliases":["karthik"]},
+      {"name":"Jessi","path":"vtv-jessi.html","aliases":["jessi"]}
+    ]
+  },
+  {
+    "name": "Thor",
+    "category": "Movies · Action",
+    "pages": ["thor.html"],
+    "characters": [
+      {"name":"Thor","path":"thor.html","aliases":["thor"]},
+      {"name":"Loki","path":"loki.html","aliases":["loki"]},
+      {"name":"Hela","path":"hela.html","aliases":["hela"]},
+      {"name":"Gorr","path":"gorr.html","aliases":["gorr"]}
+    ]
+  },
+  {
+    "name": "Black Clover",
+    "category": "Anime · Action",
+    "pages": ["anime-action-black-clover.html"],
+    "characters": [
+      {"name":"Nacht Faust","path":"nacht-faust.html","aliases":["nacht"]},
+      {"name":"Asta","path":"asta.html","aliases":["asta"]},
+      {"name":"Yuno","path":"yuno.html","aliases":["yuno"]}
+    ]
+  }
+]

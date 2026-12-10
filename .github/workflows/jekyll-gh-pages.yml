@@ -35,9 +35,10 @@ jobs:
         with:
           source: ./
           destination: ./_site
-      - name: Add shared footer
+      - name: Build character pages and add shared footer
         run: |
           sudo chown -R "$(id -u):$(id -g)" _site
+          python3 .github/build-character-pages.py _site .github/character-catalog.json
           python3 .github/add-site-footer.py _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

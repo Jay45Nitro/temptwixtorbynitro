@@ -1,0 +1,47 @@
+.nt-character-directory {
+  margin: 1.5rem 6vw;
+}
+
+.nt-character-directory h2 {
+  margin: 0 0 .8rem;
+  font-size: 1.1rem;
+}
+
+.nt-character-directory ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-character-directory a {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  height: 100%;
+  padding: .55rem .85rem;
+  border: 1px solid var(--border, #303038);
+  border-radius: .55rem;
+  background: var(--panel, #17171d);
+  color: var(--ink, #f5f5f7);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.nt-character-directory a:hover,
+.nt-character-directory a:focus-visible {
+  border-color: var(--orange, #ff795e);
+  color: var(--orange, #ff795e);
+}
+
+.nt-character-clip > img,
+.nt-character-clip > a > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
