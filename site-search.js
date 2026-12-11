@@ -252,7 +252,7 @@
 
   function enhanceVideoCards() {
     for (const card of document.querySelectorAll('.card')) {
-      if (card.closest('#globalSearchSection, .nitro-shelf') ||
+      if (card.matches('[data-static-thumbnail]') || card.closest('#globalSearchSection, .nitro-shelf') ||
           card.querySelector('iframe, video, button[data-video], .nt-inline-preview')) continue;
       const image = card.querySelector('img');
       if (!image || image.closest('button')) continue;
