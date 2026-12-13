@@ -9,8 +9,8 @@
 
 .nt-character-directory ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: .6rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: .75rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -19,16 +19,36 @@
 .nt-character-directory a {
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   min-height: 2.75rem;
   height: 100%;
-  padding: .55rem .85rem;
   border: 1px solid var(--border, #303038);
   border-radius: .55rem;
+  overflow: hidden;
   background: var(--panel, #17171d);
   color: var(--ink, #f5f5f7);
   text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+.nt-character-directory a > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--panel, #17171d);
+}
+
+.nt-character-directory a > span {
+  display: block;
+  padding: .65rem .75rem;
+}
+
+@media (max-width: 520px) {
+  .nt-character-directory ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  }
 }
 
 .nt-character-directory a:hover,

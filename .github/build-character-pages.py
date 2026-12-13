@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import quote, urljoin, urlsplit
+from urllib.parse import quote, unquote, urljoin, urlsplit
 
 SITE = "https://nitrotwixtor.com"
 VIDEO_ID = re.compile(r"^[\w-]{11}$", re.ASCII)
@@ -128,6 +128,30 @@ def href(path):
     return "/" + quote(path)
 
 
+def clip_image(clip):
+    if clip.cover:
+        return asset(clip.cover)
+    if clip.video:
+        return f"https://i.ytimg.com/vi/{clip.video}/hqdefault.jpg"
+    return ""
+
+
+def tile_image(path, name, clips, overrides, page_covers):
+    if path in overrides:
+        return overrides[path]
+    if path in page_covers:
+        return page_covers[path]
+
+    full_name = name.partition(" / ")[0].partition(" � ")[0].casefold()
+
+    def rank(clip):
+        title = clip.title.casefold()
+        return title.startswith(full_name), full_name in title, clip_image(clip).startswith("/")
+
+    return next((image for clip in sorted(clips, key=rank, reverse=True)
+                 if (image := clip_image(clip))), "")
+
+
 def clip_card(clip):
     title = escape(clip.title)
     video_link = ""
@@ -153,7 +177,7 @@ def character_page(character, group, clips):
     franchise = escape(group["name"])
     path = href(character["path"])
     home = href(group["pages"][0])
-    section = group["category"].partition(" · ")[0].lower()
+    section = group["category"].partition(" � ")[0].lower()
     nav = "".join(
         f'<a href="{url}"{" class=active" if label.lower() == section else ""}>{label}</a>'
         for label, url in {
@@ -193,11 +217,14 @@ def add_css(source):
     return HEAD_END.sub(lambda m: NAMES_CSS + "\n" + m[0], source, count=1)
 
 
+def directory_tile(path, name, image):
+    thumbnail = (f'<img src="{escape(image)}" alt="" width="384" height="216" loading="lazy" decoding="async">'
+                 if image else "")
+    return f'<li><a href="{href(path)}">{thumbnail}<span>{escape(name)}</span></a></li>'
+
+
 def add_directory(source, characters):
-    tiles = "\n".join(
-        f'<li><a href="{href(path)}">{escape(name)}</a></li>'
-        for path, name in characters.items()
-    )
+    tiles = "\n".join(directory_tile(path, name, image) for path, (name, image) in characters.items())
     directory = (
         '<section class="nt-character-directory" aria-labelledby="browse-characters">'
         '<h2 id="browse-characters">Browse by character</h2>'
@@ -235,6 +262,36 @@ def matched_clips(character, cards):
 def install(site, rules):
     groups = json.loads(rules.read_text(encoding="utf-8"))
     pages = {p.relative_to(site).as_posix(): p.read_text(encoding="utf-8") for p in site.rglob("*.html")}
+    covers_path = rules.with_name("character-covers.json")
+    overrides = json.loads(covers_path.read_text(encoding="utf-8")) if covers_path.is_file() else {}
+    for path, image in overrides.items():
+        if not image.startswith("/character-thumbnails/") or not (site / image.lstrip("/")).is_file():
+            raise ValueError(f"Missing character thumbnail for {path}: {image}")
+    index_path = site / "site-search.js"
+    script = index_path.read_text(encoding="utf-8")
+    index = re.search(r"(?m)(const SITE_INDEX = )(\[.*\]);", script)
+    if not index:
+        raise ValueError("Missing SITE_INDEX")
+    entries = json.loads(index[2])
+    page_covers = {}
+    for entry in entries:
+        link = urlsplit(entry["u"])
+        image = urlsplit(entry.get("i") or "")
+        if link.fragment or image.netloc or not image.path:
+            continue
+        filename = unquote(image.path).lstrip("/")
+        if (site / filename).is_file():
+            page_covers.setdefault(unquote(link.path).lstrip("/"), href(filename))
+    for group in groups:
+        for character in group["characters"]:
+            path = character["path"]
+            for folder in ("custom-thumbnails", "telegram-thumbs"):
+                stem = Path(path).stem
+                for name in (stem, stem.removeprefix("anime-girls-")):
+                    for suffix in (".webp", ".jpg", ".png"):
+                        candidate = f"{folder}/{name}{suffix}"
+                        if (site / candidate).is_file():
+                            page_covers.setdefault(path, href(candidate))
     for group in groups:
         missing = set(group["pages"]) - pages.keys()
         if missing:
@@ -254,20 +311,23 @@ def install(site, rules):
             clips, matched = matched_clips(character, cards)
             if path not in pages and not clips:
                 continue
+            if path in pages:
+                page_clips = Cards(path, pages[path]).clips
+                existing = {clip.key for clip in page_clips}
+                extras[path].update({clip.key: clip for clip in clips if clip.key not in existing})
+            else:
+                page_clips = []
+
+            image = tile_image(path, character["name"], [*clips, *page_clips], overrides, page_covers)
             for hub in matched | {group["pages"][0]}:
                 if hub != path:
-                    directories[hub][path] = character["name"]
-
+                    directories[hub][path] = (character["name"], image)
             if path in pages:
-                existing = {clip.key for clip in Cards(path, pages[path]).clips}
-                extras[path].update({clip.key: clip for clip in clips if clip.key not in existing})
                 continue
             if path in generated:
                 raise ValueError(f"Duplicate character path: {path}")
             generated[path] = character_page(character, group, clips)
-            image = next((f"https://i.ytimg.com/vi/{clip.video}/hqdefault.jpg" for clip in clips if clip.video),
-                         next((asset(clip.cover) for clip in clips if clip.cover), ""))
-            new_entries.append({"t": f'{character["name"]} Twixtors · {group["name"]}',
+            new_entries.append({"t": f'{character["name"]} Twixtors � {group["name"]}',
                                 "c": group["category"], "u": quote(path), "i": image, "d": []})
 
     for path, characters in directories.items():
@@ -289,12 +349,6 @@ def install(site, rules):
         target = site / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(generated[path] if path in generated else pages[path], encoding="utf-8")
-    index_path = site / "site-search.js"
-    script = index_path.read_text(encoding="utf-8")
-    index = re.search(r"(?m)(const SITE_INDEX = )(\[.*\]);", script)
-    if not index:
-        raise ValueError("Missing SITE_INDEX")
-    entries = json.loads(index[2])
     entries.extend(new_entries)
     index_path.write_text(script[:index.start(2)] + json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
                           + script[index.end(2):], encoding="utf-8")
@@ -309,7 +363,7 @@ def install(site, rules):
           f'{sum(len(items) > 1 for items in directories.values())} hubs.')
     for path, names in directories.items():
         if len(names) > 1:
-            print(f"{path}: {', '.join(names.values())}")
+            print(f"{path}: {', '.join(name for name, _ in names.values())}")
 
 
 if __name__ == "__main__":
