@@ -18,7 +18,7 @@ HTML_END = re.compile(r"</(?:body|html)\s*>", re.I)
 HEAD_END = re.compile(r"</head\s*>", re.I)
 INSERT = re.compile(r'<div\b[^>]*class=["\'][^"\']*\bsearch-container\b[^"\']*["\'][^>]*>[\s\S]*?</div\s*>', re.I)
 FOOTER_START = re.compile(r"<footer\b", re.I)
-NAMES_CSS = '<link rel="stylesheet" href="/character-pages.css">'
+NAMES_CSS = '<link rel="stylesheet" href="/character-pages.css?v=2">'
 
 
 def youtube_id(url):
@@ -197,7 +197,7 @@ def character_page(character, group, clips):
   <link rel="stylesheet" href="/style.css?v=detail-layout-1">
   {NAMES_CSS}
 </head>
-<body>
+<body data-nt-character-page>
   <header><h1>{title}</h1></header>
   <nav aria-label="Main navigation">{nav}</nav>
   <div class="section-head"><a class="btn-secondary" href="{home}">Back to {franchise}</a></div>
@@ -228,7 +228,11 @@ def add_directory(source, characters):
     directory = (
         '<section class="nt-character-directory" aria-labelledby="browse-characters">'
         '<h2 id="browse-characters">Browse by character</h2>'
+        '<div class="nt-character-filter" hidden>'
+        '<label>Filter characters <input type="search" placeholder="Enter a character name" autocomplete="off"></label>'
+        '<span role="status"></span></div>'
         f'<ul>{tiles}</ul></section>'
+        '<script defer src="/character-browser.js"></script>'
     )
     search = INSERT.search(source)
     if search:
@@ -304,6 +308,7 @@ def install(site, rules):
     extras = defaultdict(dict)
     new_entries = []
     generated = {}
+    existing_character_pages = set()
     for group in groups:
         cards = {path: sources[path] for path in group["pages"]}
         for character in group["characters"]:
@@ -312,6 +317,7 @@ def install(site, rules):
             if path not in pages and not clips:
                 continue
             if path in pages:
+                existing_character_pages.add(path)
                 page_clips = Cards(path, pages[path]).clips
                 existing = {clip.key for clip in page_clips}
                 extras[path].update({clip.key: clip for clip in clips if clip.key not in existing})
@@ -345,7 +351,14 @@ def install(site, rules):
                  f'<section class="grid" aria-label="More Twixtors and scenepacks">{cards}</section>\n')
         pages[path] = add_css(source[:marker.start()] + block + source[marker.start():])
 
-    for path in directories.keys() | extras.keys() | generated.keys():
+    for path in existing_character_pages:
+        source, count = re.subn(r"<body(?=[\s>])", "<body data-nt-character-page", pages[path],
+                                count=1, flags=re.I)
+        if not count:
+            raise ValueError(f"Missing body on character page: {path}")
+        pages[path] = add_css(source)
+
+    for path in directories.keys() | extras.keys() | generated.keys() | existing_character_pages:
         target = site / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(generated[path] if path in generated else pages[path], encoding="utf-8")
