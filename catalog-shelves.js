@@ -284,7 +284,7 @@
     "group": "movies",
     "pattern": "animal|devara|flyingjatt|lucky.?baskhar|ramayana|tere-naam|12th-fail|k-g-f",
     "broad": true,
-    "image": "https://i.ytimg.com/vi/mqOf_5SlYuM/hqdefault.jpg"
+    "image": "custom-thumbnails/movies-indian.webp"
   },
   "movies-couples": {
     "title": "Movie Couples",
@@ -302,7 +302,7 @@
     "group": "movies",
     "pattern": ".",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/jLk_QCY5TwI/hqdefault.jpg"
+    "image": "custom-thumbnails/movies-characters.webp"
   },
   "series-superheroes": {
     "title": "Superhero Series",
