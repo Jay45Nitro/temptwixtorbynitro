@@ -266,7 +266,7 @@
     "group": "movies",
     "pattern": "avengers|spider|marvel|deadpool|blackpanther|captainamerica|ironman|thor|thunderbolts|venom|wanda|xmen",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/adX-2sAvHck/hqdefault.jpg"
+    "image": "custom-thumbnails/movies-marvel.webp"
   },
   "movies-dc": {
     "title": "DC & Justice League",
@@ -275,7 +275,7 @@
     "group": "movies",
     "pattern": "batman|batvssup|superman|supergirl|justice-league|black-adam|theflash",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/w-_691SWfPA/hqdefault.jpg"
+    "image": "custom-thumbnails/movies-dc.webp"
   },
   "movies-indian": {
     "title": "Indian Cinema",
@@ -293,7 +293,7 @@
     "group": "movies",
     "pattern": "love|romantic|couple",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/g7LIkoEhYKo/hqdefault.jpg"
+    "image": "custom-thumbnails/movies-couples.webp"
   },
   "movies-characters": {
     "title": "Character Scenepacks",
