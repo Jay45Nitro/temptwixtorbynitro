@@ -356,7 +356,7 @@
     "group": "anime",
     "pattern": "blue-lock",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/cnVLZFxwMUQ/hqdefault.jpg"
+    "image": "custom-thumbnails/anime-sports.webp"
   },
   "anime-films": {
     "title": "Anime Movies",
@@ -365,7 +365,7 @@
     "group": "anime",
     "pattern": "yourname|suzume|weathering",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/LKItYiUJP6o/hqdefault.jpg"
+    "image": "custom-thumbnails/anime-films.webp"
   },
   "anime-couples": {
     "title": "Anime Couples",
