@@ -410,7 +410,7 @@
     "group": "sports",
     "pattern": "virat|kohli",
     "broad": true,
-    "image": "https://i.ytimg.com/vi/1qG1xdzBFnw/hqdefault.jpg"
+    "image": "custom-thumbnails/sports-virat-kohli.webp"
   },
   "sports-ms-dhoni": {
     "title": "MS Dhoni",
@@ -419,7 +419,7 @@
     "group": "sports",
     "pattern": "dhoni",
     "broad": true,
-    "image": "https://i.ytimg.com/vi/cCDl7dZrDK0/hqdefault.jpg"
+    "image": "custom-thumbnails/sports-ms-dhoni.webp"
   },
   "sports-lionel-messi": {
     "title": "Lionel Messi",
