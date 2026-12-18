@@ -311,7 +311,7 @@
     "group": "series",
     "pattern": "theboys|agatha",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/T3BUyfbrVV0/hqdefault.jpg"
+    "image": "custom-thumbnails/series-superheroes.webp"
   },
   "series-survival": {
     "title": "Thriller & Survival",
@@ -329,7 +329,7 @@
     "group": "series",
     "pattern": "couple|love|arisu|clay|marge",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/1LNuI3x4c4c/hqdefault.jpg"
+    "image": "custom-thumbnails/series-couples.webp"
   },
   "series-cast": {
     "title": "Series Cast & Characters",
@@ -338,7 +338,7 @@
     "group": "series",
     "pattern": ".",
     "broad": false,
-    "image": "https://i.ytimg.com/vi/Im27TBoITwE/hqdefault.jpg"
+    "image": "custom-thumbnails/series-cast.webp"
   },
   "anime-battles": {
     "title": "Battle Anime",
@@ -392,7 +392,7 @@
     "group": "sports",
     "pattern": "cricket|aggressive|australia",
     "broad": true,
-    "image": "https://i.ytimg.com/vi/1qG1xdzBFnw/hqdefault.jpg"
+    "image": "custom-thumbnails/sports-cricket-action.webp"
   },
   "sports-athletes": {
     "title": "Athletes",
@@ -401,7 +401,7 @@
     "group": "sports",
     "pattern": "kohli|dhoni|rohit|messi",
     "broad": true,
-    "image": "https://i.ytimg.com/vi/1qG1xdzBFnw/hqdefault.jpg"
+    "image": "custom-thumbnails/sports-athletes.webp"
   },
   "sports-virat-kohli": {
     "title": "Virat Kohli",
