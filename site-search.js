@@ -465,7 +465,7 @@
 /* Featured film counts are browser-local. No visitor identifiers or outbound telemetry. */
 (() => {
   const key = 'nitro.featured.clicks.v1';
-  const films = ['oppenheimer','romantic-blade-runner-2049','12th-fail','barbie','romantic-tangled','romantic-enola-holmes'];
+  const films = ['romantic-ghosted','romantic-blade-runner-2049','12th-fail','barbie','romantic-tangled','romantic-enola-holmes'];
   const read = () => JSON.parse(localStorage.getItem(key) || '{}');
   const slug = location.pathname.split('/').pop().replace(/\.html$/, '');
   function count(e) {
