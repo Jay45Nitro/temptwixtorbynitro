@@ -233,7 +233,7 @@ def add_directory(source, characters):
         '<label>Filter characters <input type="search" placeholder="Enter a character name" autocomplete="off"></label>'
         '<span role="status"></span></div>'
         f'<ul>{tiles}</ul></section>'
-        '<script defer src="/character-browser.js?v=3"></script>'
+        '<script defer src="/character-browser.js?v=4"></script>'
     )
     search = INSERT.search(source)
     if search:
