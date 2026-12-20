@@ -123,8 +123,17 @@ body[data-nt-character-page].nt-detail-page .nt-video-card:only-child {
   justify-self: center;
 }
 
-@media (min-width: 960px) {
-  body[data-nt-character-page].nt-detail-page {
-    --nt-grid-columns: 2;
-  }
+
+body[data-nt-character-page] .grid:not(#globalSearchSection .grid) {
+  --nt-grid-columns: 1;
+  grid-template-columns: minmax(0,1fr) !important;
+  width: min(100%, 62rem);
+  margin-inline: auto;
+  box-sizing: border-box;
 }
+body[data-nt-character-page] .grid > .card { min-width:0; width:100%; box-sizing:border-box }
+body[data-nt-character-page] .nt-character-clip > a:first-child img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.nt-character-directory a:hover,.nt-character-directory a:focus-visible {border-color:var(--orange)}
+.nt-character-directory button {margin-top:1.25rem;cursor:pointer}
+body.nt-directory-only .grid:has(.card):not(:has(.category-card), #globalSearchSection *, .nitro-shelf *),
+body.nt-directory-only .nt-download-filter,body.nt-directory-only .section-head:has(#telegram-downloads){display:none!important}

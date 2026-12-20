@@ -36,3 +36,28 @@
 
   document.querySelectorAll('.nt-character-directory').forEach(setupCharacterFilter);
 })();
+
+(() => {
+  const directory = document.querySelector('.nt-character-directory');
+  if (!directory || document.body.hasAttribute('data-nt-character-page')) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn-secondary';
+  directory.append(button);
+  function toggle(open) {
+    document.body.classList.toggle('nt-directory-only', !open);
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Hide all clips' : 'Show all clips & packs';
+  }
+  function reveal() {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && !directory.contains(target)) {
+      toggle(true);
+      target.scrollIntoView();
+    }
+  }
+  button.onclick = () => toggle(button.getAttribute('aria-expanded') !== 'true');
+  toggle(false);
+  reveal();
+  window.addEventListener('hashchange', reveal);
+})();

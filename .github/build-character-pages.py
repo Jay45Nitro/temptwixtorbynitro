@@ -18,7 +18,7 @@ HTML_END = re.compile(r"</(?:body|html)\s*>", re.I)
 HEAD_END = re.compile(r"</head\s*>", re.I)
 INSERT = re.compile(r'<div\b[^>]*class=["\'][^"\']*\bsearch-container\b[^"\']*["\'][^>]*>[\s\S]*?</div\s*>', re.I)
 FOOTER_START = re.compile(r"<footer\b", re.I)
-NAMES_CSS = '<link rel="stylesheet" href="/character-pages.css?v=2">'
+NAMES_CSS = '<link rel="stylesheet" href="/character-pages.css?v=3">'
 
 
 def youtube_id(url):
@@ -153,7 +153,7 @@ def tile_image(path, name, clips, overrides, page_covers):
 
 
 def clip_card(clip):
-    title = escape(clip.title)
+    title = escape(re.sub(r"\bHomlander\b", "Homelander", clip.title, flags=re.I))
     video_link = ""
     media = ""
     card_id = ""
@@ -197,7 +197,7 @@ def character_page(character, group, clips):
   <link rel="stylesheet" href="/style.css?v=detail-layout-1">
   {NAMES_CSS}
 </head>
-<body data-nt-character-page>
+<body data-nt-character-page data-nt-generated>
   <header><h1>{title}</h1></header>
   <nav aria-label="Main navigation">{nav}</nav>
   <div class="section-head"><a class="btn-secondary" href="{home}">Back to {franchise}</a></div>
@@ -232,7 +232,7 @@ def add_directory(source, characters):
         '<label>Filter characters <input type="search" placeholder="Enter a character name" autocomplete="off"></label>'
         '<span role="status"></span></div>'
         f'<ul>{tiles}</ul></section>'
-        '<script defer src="/character-browser.js"></script>'
+        '<script defer src="/character-browser.js?v=3"></script>'
     )
     search = INSERT.search(source)
     if search:
@@ -266,6 +266,12 @@ def matched_clips(character, cards):
 def install(site, rules):
     groups = json.loads(rules.read_text(encoding="utf-8"))
     pages = {p.relative_to(site).as_posix(): p.read_text(encoding="utf-8") for p in site.rglob("*.html")}
+    # Regenerate committed fallback pages and refresh directories on every build.
+    static = {path for path, source in pages.items() if '<body data-nt-character-page data-nt-generated>' in source}
+    for path in static:
+        del pages[path]
+    for path, source in list(pages.items()):
+        pages[path] = re.sub(r'<section class="nt-character-directory".*?</section>\s*<script defer src="/character-browser[.]js[^"]*"></script>\s*', '', source, flags=re.S)
     covers_path = rules.with_name("character-covers.json")
     overrides = json.loads(covers_path.read_text(encoding="utf-8")) if covers_path.is_file() else {}
     for path, image in overrides.items():
@@ -325,7 +331,7 @@ def install(site, rules):
                 page_clips = []
 
             image = tile_image(path, character["name"], [*clips, *page_clips], overrides, page_covers)
-            for hub in matched | {group["pages"][0]}:
+            for hub in (set(group["pages"]) if group["name"] == "The Boys" else matched | {group["pages"][0]}):
                 if hub != path:
                     directories[hub][path] = (character["name"], image)
             if path in pages:
@@ -352,7 +358,7 @@ def install(site, rules):
         pages[path] = add_css(source[:marker.start()] + block + source[marker.start():])
 
     for path in existing_character_pages:
-        source, count = re.subn(r"<body(?=[\s>])", "<body data-nt-character-page", pages[path],
+        source, count = re.subn(r"<body(?: data-nt-character-page)?(?=[\s>])", "<body data-nt-character-page", pages[path],
                                 count=1, flags=re.I)
         if not count:
             raise ValueError(f"Missing body on character page: {path}")
@@ -362,7 +368,18 @@ def install(site, rules):
         target = site / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(generated[path] if path in generated else pages[path], encoding="utf-8")
-    entries.extend(new_entries)
+    missing = static - generated.keys()
+    if missing:
+        raise ValueError(f"Missing previously published character pages: {sorted(missing)}")
+    if 'homelander.html' not in generated or '/homelander.html' not in pages['series-action-theboys.html']:
+        raise ValueError("Missing Homelander directory link or page")
+    for path, source in generated.items():
+        if 'data-nt-character-page' not in source or 'nt-character-clip' not in source:
+            raise ValueError(f"Invalid character page: {path}")
+    css = (site/'character-pages.css').read_text(encoding='utf-8')
+    if 'grid-template-columns: minmax(0,1fr) !important' not in css or re.search(r'--nt-grid-columns:\s*[2-9]', css):
+        raise ValueError("Keep the single-column character layout")
+    entries.extend(entry for entry in new_entries if entry["u"] not in {e["u"] for e in entries})
     index_path.write_text(script[:index.start(2)] + json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
                           + script[index.end(2):], encoding="utf-8")
 
