@@ -137,3 +137,8 @@ body[data-nt-character-page] .nt-character-clip > a:first-child img {width:100%;
 .nt-character-directory button {margin-top:1.25rem;cursor:pointer}
 body.nt-directory-only .grid:has(.card):not(:has(.category-card), #globalSearchSection *, .nitro-shelf *),
 body.nt-directory-only .nt-download-filter,body.nt-directory-only .section-head:has(#telegram-downloads){display:none!important}
+
+.nt-character-directory h2 {font:900 italic clamp(1.25rem,3vw,2rem)/1.1 var(--display);text-transform:uppercase;border-left:3px solid var(--orange);padding-left:.75rem;margin-bottom:1rem}
+.nt-character-directory li[hidden] {display:none}
+.nt-character-directory {scroll-margin-top:6rem}
+body[data-nt-character-page] .video-wrapper {aspect-ratio:16/9}

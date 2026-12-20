@@ -18,7 +18,7 @@ HTML_END = re.compile(r"</(?:body|html)\s*>", re.I)
 HEAD_END = re.compile(r"</head\s*>", re.I)
 INSERT = re.compile(r'<div\b[^>]*class=["\'][^"\']*\bsearch-container\b[^"\']*["\'][^>]*>[\s\S]*?</div\s*>', re.I)
 FOOTER_START = re.compile(r"<footer\b", re.I)
-NAMES_CSS = '<link rel="stylesheet" href="/character-pages.css?v=3">'
+NAMES_CSS = '<link rel="stylesheet" href="/character-pages.css?v=4">'
 
 
 def youtube_id(url):
@@ -161,8 +161,8 @@ def clip_card(clip):
         id_ = clip.video
         card_id = f' id="clip-{id_}"'
         video_link = f'<a class="btn-secondary" href="https://www.youtube.com/watch?v={id_}">Watch on YouTube</a>'
-        media = (f'<a href="https://www.youtube.com/watch?v={id_}" aria-label="Watch {title}">'
-                 f'<img src="https://i.ytimg.com/vi/{id_}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"></a>')
+        media = (f'<div class="video-wrapper"><iframe src="https://www.youtube-nocookie.com/embed/{id_}" '
+                 f'title="{title}" loading="lazy" allowfullscreen></iframe></div>')
     elif clip.cover:
         media = f'<img src="{escape(asset(clip.cover))}" alt="" width="640" height="360" loading="lazy">'
     downloads = "\n".join(
@@ -198,9 +198,9 @@ def character_page(character, group, clips):
   {NAMES_CSS}
 </head>
 <body data-nt-character-page data-nt-generated>
-  <header><h1>{title}</h1></header>
+  <header><h1>{title} · {franchise}</h1></header>
   <nav aria-label="Main navigation">{nav}</nav>
-  <div class="section-head"><a class="btn-secondary" href="{home}">Back to {franchise}</a></div>
+  <div class="section-head"><a class="btn-secondary" href="{home}#characters">All {franchise} Characters</a></div>
   <div class="search-container"><input type="search" id="searchInput" aria-label="Search entire website" placeholder="Search Twixtors"></div>
   <main class="grid" aria-label="{title} Twixtors">
 {cards}
@@ -212,6 +212,7 @@ def character_page(character, group, clips):
 
 
 def add_css(source):
+    source = re.sub(r'<link rel="stylesheet" href="/character-pages[.]css[?]v=\\d+">', NAMES_CSS, source)
     if NAMES_CSS in source:
         return source
     return HEAD_END.sub(lambda m: NAMES_CSS + "\n" + m[0], source, count=1)
@@ -226,8 +227,8 @@ def directory_tile(path, name, image):
 def add_directory(source, characters):
     tiles = "\n".join(directory_tile(path, name, image) for path, (name, image) in characters.items())
     directory = (
-        '<section class="nt-character-directory" aria-labelledby="browse-characters">'
-        '<h2 id="browse-characters">Browse by character</h2>'
+        '<section class="nt-character-directory" id="characters" aria-labelledby="browse-characters">'
+        '<h2 id="browse-characters">Choose a character</h2>'
         '<div class="nt-character-filter" hidden>'
         '<label>Filter characters <input type="search" placeholder="Enter a character name" autocomplete="off"></label>'
         '<span role="status"></span></div>'
