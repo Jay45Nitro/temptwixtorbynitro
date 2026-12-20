@@ -461,3 +461,48 @@
     initDetailCatalog();
   }
 })();
+
+/* Featured film counts are browser-local. No visitor identifiers or outbound telemetry. */
+(() => {
+  const key = 'nitro.featured.clicks.v1';
+  const films = ['oppenheimer','romantic-blade-runner-2049','12th-fail','barbie','romantic-tangled','romantic-enola-holmes'];
+  const read = () => JSON.parse(localStorage.getItem(key) || '{}');
+  const slug = location.pathname.split('/').pop().replace(/\.html$/, '');
+  function count(e) {
+    if (!e.isTrusted || (e.type === 'auxclick' && e.button !== 1)) return;
+    const link = e.target.closest('a.download-btn[href]');
+    if (!link || !/^https?:$/.test(link.protocol) || link.origin === location.origin ||
+        /(^|\.)(youtube\.com|youtu\.be|t\.me)$/i.test(link.hostname)) return;
+    try {
+      const clicks = read();
+      clicks[slug] = (Number(clicks[slug]) || 0) + 1;
+      localStorage.setItem(key, JSON.stringify(clicks));
+    } catch {}
+  }
+  if (films.includes(slug)) {
+    for (const type of ['click','auxclick']) document.addEventListener(type,count,true);
+  }
+  const shelf = document.querySelector('#nt-film-list');
+  if (!shelf) return;
+  const cards = Array.from(shelf.children);
+  function refresh() {
+    let clicks;
+    try { clicks = read(); } catch {
+      document.querySelector('#nt-caption').textContent = 'Local counts unavailable in this browser.';
+      return;
+    }
+    const value = card => Number(clicks[card.dataset.film]) || 0;
+    const best = Math.max(...cards.map(value));
+    cards.slice().sort((a,b)=>value(b)-value(a)).forEach(card=>{
+      const n = value(card);
+      card.querySelector('output').textContent = n.toLocaleString() + (n===1?' click':' clicks');
+      card.querySelector('meter').max = best || 1;
+      card.querySelector('meter').value = n;
+      card.querySelector('small').textContent = n ? '#' + (1+cards.filter(c=>value(c)>n).length) : '—';
+      shelf.append(card);
+    });
+  }
+  refresh();
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',refresh);
+})();

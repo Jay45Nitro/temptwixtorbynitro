@@ -268,7 +268,46 @@
       .marquee-item:hover img { transform: scale(1.04); }
     }
   </style>
-</head>
+<link rel="preload" href="nitro-duo.webp" as="image">
+<style>
+.nt-brand .nt-brand-mark{display:grid;color:#180c09;font-size:1.1rem;margin:0}
+.nt-pill-nav{flex-wrap:nowrap;gap:0}
+.nt-pill-nav a{padding:.5rem clamp(.44rem,.8vw,.94rem);font-size:.76rem}
+@media(max-width:1130px){.nt-pill-nav{display:none}}
+.home-hero{background:#09090d;isolation:isolate;padding:clamp(2.6rem,5.8vw,6rem) 6vw 2rem}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#09090d 1%,transparent 41%),linear-gradient(90deg,#09090d 0%,#09090de6 25%,transparent 67%),url(nitro-duo.webp) 82% 20%/cover no-repeat;transition:filter .4s}
+.home-hero h2{font-size:clamp(3rem,6vw,6rem);letter-spacing:-.055em;line-height:1.02}
+.home-hero p{max-width:38ch;color:#dedce6;font-size:1.08rem}
+.home-hero .hero-actions{max-width:545px;gap:.55rem;margin-bottom:.25rem}
+.home-hero .hero-actions a{padding:.68rem 1rem;border-radius:10px}
+#nitro-theme{display:inline-flex;align-items:center;gap:.6rem;border-radius:40px;padding:.52rem .95rem;margin:1rem 0 1.5rem;font-size:.86rem}
+#nitro-theme:before{content:"";width:.68rem;height:.68rem;border-radius:70% 10% 70% 70%;transform:rotate(-30deg);background:#ff713d;box-shadow:0 0 12px #ff521d}
+[data-nitro-theme=ember]{--orange:#ff854a;--surface:#211315;--border:#ff916431;--muted:#d4bbb1}
+html[data-nitro-theme=ember] body{background:radial-gradient(ellipse at top left,#3c1c19,transparent 50%),#150e10}
+[data-nitro-theme=ember] .home-hero:before{filter:sepia(.45) saturate(1.65) brightness(1.1)}
+[data-nitro-theme=ember] :is(.nt-topbar-inner,.card,.nt-film,#nitro-theme){background:linear-gradient(125deg,#301915,#181014);border-color:#ff853b55}
+[data-nitro-theme=ember] #nitro-theme{box-shadow:0 0 24px #fe641733;color:#ffca99}
+.nt-films{width:88%;max-width:1480px;margin:5rem auto 2rem}
+.nt-films h2{font:900 italic clamp(2rem,4vw,3.8rem)/1.05 var(--display);letter-spacing:-.05em;text-transform:uppercase;margin:.6rem 0}
+.nt-films header{padding:0;text-align:left;background:none;border:none}
+.nt-films header b,.nt-film small{color:var(--orange);letter-spacing:.13em;font-size:.78rem;font-weight:800}
+#nt-caption{color:var(--muted);margin:0 0 1.6rem}
+#nt-film-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.nt-film{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding-bottom:1rem}
+.nt-film:is(:hover,:focus-visible){border-color:var(--orange)}
+.nt-film img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.nt-film h3,.nt-film p,.nt-film div{margin:0 1.15rem}
+.nt-film h3{font-size:1.22rem;margin-top:1rem;line-height:1.25;margin-bottom:.6rem}
+.nt-film h3 span{color:var(--muted);font-size:.84rem;font-weight:500}
+.nt-film p{font-size:.9rem;line-height:1.55;margin-bottom:.4rem}
+.nt-film p b{display:inline-block;color:var(--muted);font-weight:500;min-width:4.5rem}
+.nt-film div{margin-top:auto;padding-top:.85rem;display:flex;align-items:center;gap:.8rem;font-size:.85rem}
+.nt-film meter{flex:1;min-width:0;height:8px;background:#ffffff18;border:0;border-radius:5px}
+.nt-film meter::-webkit-meter-bar{background:transparent;border:0}
+.nt-film meter::-webkit-meter-optimum-value{background:linear-gradient(90deg,#ff452a,#ffad5d)}
+@media(max-width:1000px){#nt-film-list{grid-template-columns:repeat(2,minmax(0,1fr))}.home-hero:before{background-size:auto,auto,auto 76%;background-position:center,center,77% top}.home-hero .hero-actions{max-width:440px}}
+@media(max-width:680px){#nt-film-list{grid-template-columns:1fr}.home-hero{padding-top:52vw}.home-hero:before{background:linear-gradient(0deg,#09090d 0%,transparent 55%),url(nitro-duo.webp) right top/auto 100% no-repeat;height:69vw}.home-hero h2{font-size:clamp(2.45rem,11vw,4rem)}.home-hero .hero-actions a{font-size:.85rem;padding:.55rem .72rem}.nt-brand{font-size:.93rem}.nt-topbar{padding:.6rem 3vw}.nt-topbar-inner{gap:.25rem;padding-left:.7rem}.nt-brand div span{font-size:.58rem}.nt-films{margin-top:3rem}}
+</style></head>
 <body>
 
   
@@ -289,8 +328,6 @@
         <a href="anime.html">Anime</a>
         <a href="series.html">Series</a>
         <a href="faq.html">FAQ</a>
-        <a href="about.html">About</a>
-        <a href="terms.html">Policy</a>
       </nav>
       <div class="nt-actions">
         <button class="nt-icon-btn" id="ntBellBtn" type="button" aria-label="Latest clips notifications">&#128276;<span class="nt-bell-dot"></span></button>
@@ -336,6 +373,7 @@
       <div class="nt-drawer-links">
       <a href="/" class="active"><span>Home</span><span>&#10003;</span></a>
       <a href="explore.html"><span>Explore & Search</span></a>
+      <a href="telegram-packs.html"><span>Telegram Packs</span></a>
       <a href="movies.html"><span>Movies</span></a>
       <a href="anime.html"><span>Anime</span></a>
       <a href="series.html"><span>Series</span></a>
@@ -344,9 +382,6 @@
       <a href="intro.html"><span>Intro</span></a>
       <a href="raw-clips.html"><span>Raw Clips</span></a>
       <a href="faq.html"><span>FAQ</span></a>
-      <a href="about.html"><span>About</span></a>
-      <a href="terms.html"><span>Policy & Legal</span></a>
-      <a href="contact.html"><span>Contact</span></a>
       </div>
     </div>
     <div class="nt-drawer-card">
@@ -361,10 +396,10 @@
 
   <section class="home-hero">
     <span class="hero-badge">4K • 60FPS • Instant Scenepacks</span>
-    <h2>Premium <span>Twixtors</span> For Video Editors</h2>
-    <p>Explore high-quality slow-motion Twixtor clips and scenepacks across Movies, Anime, Series, Sports, and Cars.</p>
+    <h2><span>Twixtors</span><br>for editors</h2>
+    <p>Find slow-motion clips and 4K scenepacks for your next edit.</p>
     <div class="hero-actions">
-      <a href="explore.html" class="download-btn">Explore &amp; Sort Clips</a>
+      <a href="explore.html" class="download-btn">Explore clips ↗</a>
       <a href="movies.html" class="btn-secondary">Movies</a>
       <a href="anime.html" class="btn-secondary">Anime</a>
       <a href="series.html" class="btn-secondary">Series</a>
@@ -568,7 +603,8 @@
     </div>
   </section>
 
-    <footer class="site-footer">
+    <section class="nt-films" aria-labelledby="nt-ranking"><header><b>FILM INDEX &nbsp; / &nbsp; 06 PICKS</b><h2 id="nt-ranking">Popular on this device</h2><p id="nt-caption">Ranked by download clicks in this browser. Completed downloads aren’t tracked.</p></header><div id="nt-film-list"><a class="nt-film" href="oppenheimer.html" data-film="oppenheimer"><img width="800" style="height:auto" loading="lazy" src="custom-thumbnails/oppenheimer.webp" alt=""><h3>Oppenheimer <span>· 2023</span></h3><p><b>Cast</b> Cillian Murphy, Emily Blunt</p><p><b>Director</b> Christopher Nolan</p><div><small>—</small><meter min="0" max="1" value="0" aria-label="Relative popularity"></meter><output>0 clicks</output></div></a><a class="nt-film" href="romantic-blade-runner-2049.html" data-film="romantic-blade-runner-2049"><img width="800" style="height:auto" loading="lazy" src="custom-thumbnails/romantic-blade-runner-2049.webp" alt=""><h3>Blade Runner 2049 <span>· 2017</span></h3><p><b>Cast</b> Ryan Gosling, Ana de Armas</p><p><b>Director</b> Denis Villeneuve</p><div><small>—</small><meter min="0" max="1" value="0" aria-label="Relative popularity"></meter><output>0 clicks</output></div></a><a class="nt-film" href="12th-fail.html" data-film="12th-fail"><img width="800" style="height:auto" loading="lazy" src="custom-thumbnails/12th-fail.webp" alt=""><h3>12th Fail <span>· 2023</span></h3><p><b>Cast</b> Vikrant Massey, Medha Shankr</p><p><b>Director</b> Vidhu Vinod Chopra</p><div><small>—</small><meter min="0" max="1" value="0" aria-label="Relative popularity"></meter><output>0 clicks</output></div></a><a class="nt-film" href="barbie.html" data-film="barbie"><img width="800" style="height:auto" loading="lazy" src="custom-thumbnails/barbie.webp" alt=""><h3>Barbie <span>· 2023</span></h3><p><b>Cast</b> Margot Robbie, Ryan Gosling</p><p><b>Director</b> Greta Gerwig</p><div><small>—</small><meter min="0" max="1" value="0" aria-label="Relative popularity"></meter><output>0 clicks</output></div></a><a class="nt-film" href="romantic-tangled.html" data-film="romantic-tangled"><img width="800" style="height:auto" loading="lazy" src="custom-thumbnails/romantic-tangled.webp" alt=""><h3>Tangled <span>· 2010</span></h3><p><b>Cast</b> Mandy Moore, Zachary Levi</p><p><b>Director</b> Nathan Greno, Byron Howard</p><div><small>—</small><meter min="0" max="1" value="0" aria-label="Relative popularity"></meter><output>0 clicks</output></div></a><a class="nt-film" href="romantic-enola-holmes.html" data-film="romantic-enola-holmes"><img width="800" style="height:auto" loading="lazy" src="custom-thumbnails/romantic-enola-holmes.webp" alt=""><h3>Enola Holmes <span>· 2020</span></h3><p><b>Cast</b> Millie Bobby Brown, Henry Cavill</p><p><b>Director</b> Harry Bradbeer</p><div><small>—</small><meter min="0" max="1" value="0" aria-label="Relative popularity"></meter><output>0 clicks</output></div></a></div></section>
+<footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-col">
         <h4>NITROTWIXTOR</h4>
@@ -613,7 +649,7 @@
       </div>
     </div>
   </footer>
-  <script src="site-search.js?v=raw-clips-2"></script>
+  <script src="site-search.js?v=ember-1"></script>
   <script>
     (function() {
       const bellBtn = document.getElementById('ntBellBtn');
@@ -651,6 +687,7 @@
       const setTheme = enabled => {
         root.dataset.nitroTheme = enabled ? 'ember' : '';
         theme.setAttribute('aria-pressed', String(enabled));
+        theme.textContent = enabled ? 'Ember mode · On' : 'Ember mode';
       };
       try { setTheme(localStorage.getItem('nitro-theme') === 'ember'); } catch {}
       theme.addEventListener('click', () => {
