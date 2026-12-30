@@ -282,7 +282,7 @@
     "path": "movies-indian",
     "parent": "action",
     "group": "movies",
-    "pattern": "animal|devara|flyingjatt|lucky.?baskhar|ramayana|tere-naam|12th-fail|k-g-f",
+    "pattern": "animal|devara|flyingjatt|lucky.?baskhar|ramayana|tere-naam|12th-fail|k-g-f|shershaah",
     "broad": true,
     "image": "custom-thumbnails/movies-indian.webp"
   },
